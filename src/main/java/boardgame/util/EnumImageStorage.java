@@ -3,16 +3,17 @@ package boardgame.util;
 import javafx.scene.image.Image;
 
 import java.lang.System.Logger;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
-public class EnumImageStorage<T extends Enum<?>> implements ImageStorage<T> {
+public class EnumImageStorage<T extends Enum<T>> implements ImageStorage<T> {
 
     private static final Logger logger = System.getLogger(EnumImageStorage.class.getName());
 
-    private final Map<T, Image> map = new HashMap<>();
+    private final Map<T, Image> map;
 
     public EnumImageStorage(Class<T> enumClass) {
+        map = new EnumMap<T, Image>(enumClass);
         var path = enumClass.getPackage().getName().replace(".", "/");
         for (var constant : enumClass.getEnumConstants()) {
             var url = String.format("%s/%s.png", path, constant.name().toLowerCase());
